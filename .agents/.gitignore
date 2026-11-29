@@ -1,0 +1,3 @@
+/skills/*
+!/skills/bot-api-update/
+!/skills/bot-api-update/**
