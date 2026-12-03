@@ -6,8 +6,11 @@ the `Phptg\BotApi\Transport\TransportInterface` interface.
 
 Out of the box, available two transport implementations: cURL and native.
 
-Additionally, the [phptg/transport-psr](https://github.com/phptg/transport-psr) package provides `PsrTransport`
-based on PSR-18 HTTP client and PSR-17 HTTP factories.
+Additionally, separate packages provide transports based on other HTTP clients:
+
+- [phptg/transport-psr](https://github.com/phptg/transport-psr) — based on PSR-18 HTTP client and PSR-17 HTTP
+  factories;
+- [phptg/transport-amphp](https://github.com/phptg/transport-amphp) — based on the non-blocking [AMPHP](https://amphp.org/) HTTP client.
 
 ## cURL
 
