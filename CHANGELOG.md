@@ -1,6 +1,6 @@
 # Telegram Bot API for PHP Change Log
 
-## 0.25 under development
+## 0.25 December 3, 2026
 
 - New #241: Add `longPoll()` method to `TransportInterface`.
 - New #241: Add `LongPollingMethodInterface` extending `MethodInterface` and implemented by `GetUpdates`.
