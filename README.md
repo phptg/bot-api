@@ -29,6 +29,13 @@ The package provides a simple and convenient way to interact with the Telegram B
 >
 > Thank you for your support ❤️
 
+Requests to the Telegram Bot API can be made with the following transports:
+
+- [cURL](docs/transport.md#curl) (out of the box) — based on the PHP cURL extension;
+- [native](docs/transport.md#native) (out of the box) — based on native PHP functions, requires no extensions;
+- [PSR](https://github.com/phptg/transport-psr) — based on PSR-18 HTTP client and PSR-17 HTTP factories;
+- [AMPHP](https://github.com/phptg/transport-amphp) — based on the non-blocking [AMPHP](https://amphp.org/) HTTP client.
+
 ## Requirements
 
 - PHP (64-bit) 8.2 - 8.6.
