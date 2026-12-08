@@ -5,9 +5,11 @@ You can make custom requests to API using the `call()` method and `CustomMethod`
 ```php
 use Phptg\BotApi\CustomMethod;
 use Phptg\BotApi\ParseResult\ValueProcessor\ObjectValue;
+use Phptg\BotApi\Transport\HttpMethod;
+use Phptg\BotApi\Type\ChatFullInfo;
 
-/** 
- * @var \Phptg\BotApi\TelegramBotApi $api 
+/**
+ * @var \Phptg\BotApi\TelegramBotApi $api
  */
 
 $method = new CustomMethod(
