@@ -37,7 +37,7 @@ $update = Update::fromJson($jsonString, $logger);
 
 ## Log context
 
-To logger passed 4 types of messages.
+Four types of messages are passed to the logger.
 
 1) On send request `info` message with context:
 
@@ -57,7 +57,7 @@ To logger passed 4 types of messages.
     'payload' => $payload, // Decoded response body as array
     'method' => $method, // `MethodInterface` implementation
     'response' => $response, // `ApiResponse` object
-    'decodedResponse' => $decodedResponse, // Decoded response body as array 
+    'decodedResponse' => $decodedResponse, // Decoded response body as array
 ]
 ```
 
@@ -69,7 +69,7 @@ To logger passed 4 types of messages.
     'payload' => $payload, // Response body as string
     'method' => $method, // `MethodInterface` implementation
     'response' => $response, // `ApiResponse` object
-    'decodedResponse' => $decodedResponse, // Decoded response body as array 
+    'decodedResponse' => $decodedResponse, // Decoded response body as array
 ]
 ```
 

@@ -4,7 +4,7 @@ By default `TelegramBotApi` uses cURL to make requests to the Telegram Bot API a
 But you can use any other transport implementation that implements
 the `Phptg\BotApi\Transport\TransportInterface` interface.
 
-Out of the box, available two transport implementations: cURL and native.
+Out of the box, two transport implementations are available: cURL and native.
 
 Additionally, separate packages provide transports based on other HTTP clients:
 
@@ -47,8 +47,8 @@ Constructor parameters:
 
 ## Native
 
-The `NativeTransport` uses native PHP functions `file_get_contents()` and `file_put_contents()` to make requests to
-the Telegram Bot API and not require any additional extensions.
+The `NativeTransport` uses the native PHP functions `file_get_contents()` and `file_put_contents()` to make requests
+to the Telegram Bot API and does not require any additional extensions.
 
 > Note: `NativeTransport` requires that
 > [`allow_url_fopen`](https://www.php.net/manual/en/filesystem.configuration.php#ini.allow-url-fopen) option be
@@ -76,10 +76,8 @@ For `longPoll()` the transport sets the stream `timeout` option to the long poll
 long polling requests are not interrupted by
 [`default_socket_timeout`](https://www.php.net/manual/en/filesystem.configuration.php#ini.default-socket-timeout).
 
-Available MIME type resolvers:
+## MIME type resolvers
 
-- `ApacheMimeTypeResolver` - based on file extension and
-  [Apache's `mime.types` file](https://svn.apache.org/repos/asf/httpd/httpd/tags/2.4.9/docs/conf/mime.types) (uses
-  by default);
-- `CustomMimeTypeResolver` - based on file extension and custom MIME types map;
-- `CompositeMimeTypeResolver` - allows to combine multiple resolvers into one.
+Both transports use a [MIME type resolver](mime-type-resolvers.md) to determine the content type of the files they
+send. Available resolvers are `ApacheMimeTypeResolver` (used by default), `CustomMimeTypeResolver` and
+`CompositeMimeTypeResolver`; see the guide for details and for writing your own.

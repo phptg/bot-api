@@ -62,33 +62,33 @@ $api = new TelegramBotApi(
 );
 ```
 
-Now you can use the `$api` instance to interact with the Telegram Bot API. Method names are the same as in 
+Now you can use the `$api` instance to interact with the Telegram Bot API. Method names are the same as in
 the [Telegram Bot API documentation](https://core.telegram.org/bots/api). For example:
 
 ```php
-use Phptg\BotApi\Type\InputFile
+use Phptg\BotApi\Type\InputFile;
 
 // Specify a URL for outgoing webhook
 $api->setWebhook('https://example.com/webhook');
 
 // Send text message
 $api->sendMessage(
-    chatId: 22351, 
+    chatId: 22351,
     text: 'Hello, world!',
 );
 
 // Send local photo
 $api->sendPhoto(
-    chatId: 22351, 
+    chatId: 22351,
     photo: new InputFile('/path/to/photo.jpg'),
 );
 ```
 
-The result will be either a `FailResult` instance (occurring on an error) or an object of the corresponding type 
+The result will be either a `FailResult` instance (occurring on an error) or an object of the corresponding type
 (occurring on success). For example:
 
 ```php
-// Result is an array of `Phptg\BotApi\Update\Update` objects
+// Result is an array of `Phptg\BotApi\Type\Update\Update` objects
 $updates = $api->getUpdates();
 ```
 
@@ -116,9 +116,9 @@ Use `TelegramBotApi::makeFileUrl()` method to make a URL for downloading a file 
 ```php
 /**
  * @var \Phptg\BotApi\TelegramBotApi $api
- * @var \Phptg\BotApi\Type\File $file 
+ * @var \Phptg\BotApi\Type\File $file
  */
- 
+
 // By `File` instance
 $url = $api->makeFileUrl($file);
 
@@ -150,6 +150,7 @@ $api->downloadFile($file)->saveTo('/local/path/to/file.jpg');
 ### Guides
 
 - [Transport](docs/transport.md)
+- [MIME type resolvers](docs/mime-type-resolvers.md)
 - [Logging](docs/logging.md)
 - [Webhook handling](docs/webhook-handling.md)
 - [Custom requests](docs/custom-requests.md)
@@ -165,5 +166,5 @@ Please see [`LICENSE`](./LICENSE) for more information.
 
 ## Credits
 
-The package is inspired by [Botasis](https://github.com/botasis) code originally created 
+The package is inspired by [Botasis](https://github.com/botasis) code originally created
 by [Viktor Babanov](https://github.com/viktorprogger).

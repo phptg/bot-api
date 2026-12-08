@@ -4,21 +4,21 @@ This guide explains how to handle incoming webhook updates from Telegram and how
 
 ## `Update` object
 
-You can create an `Update` object by several ways:
+You can create an `Update` object in several ways:
 
 - [from JSON string](#from-json-string),
 - [via constructor](#via-constructor).
 
 Additionally, the [phptg/transport-psr](https://github.com/phptg/transport-psr) package provides `PsrUpdateFactory`
-that creates `Update` object from a PSR-7 `ServerRequestInterface`.
+that creates an `Update` object from a PSR-7 `ServerRequestInterface`.
 
-If `Update` created by `fromJson()` method, you can get raw data via `getRaw()` method:
+If the `Update` object was created with `fromJson()`, you can get the raw data via `getRaw()`:
 
 ```php
 /**
- * @var Phptg\BotApi\Type\Update\Update $update 
+ * @var Phptg\BotApi\Type\Update\Update $update
  */
- 
+
 /**
  * @var string $raw Raw data, for example:
  *
@@ -30,7 +30,7 @@ $raw = $update->getRaw();
  * @var array $raw Decoded raw data, for example:
  *
  * [
- *    'update' => 33991112,
+ *    'update_id' => 33991112,
  *    'message' => [
  *        'message_id' => 422,
  *        'from' => [
@@ -59,26 +59,26 @@ $raw = $update->getRaw(decoded: true);
 
 ### From JSON string
 
-Creating `Update` object from JSON string received from POST request body:
+Creating an `Update` object from the JSON string received in the POST request body:
 
 ```php
 use Phptg\BotApi\Type\Update\Update;
 use Phptg\BotApi\ParseResult\TelegramParseResultException;
 
 /**
- * @var string $jsonString 
+ * @var string $jsonString
  */
 
 try {
     $update = Update::fromJson($jsonString);
 } catch (TelegramParseResultException $e) {
-    // ... 
+    // ...
 }
 ```
 
 ### Via constructor
 
-If needed, you can create `Update` object manually via constructor:
+If needed, you can create an `Update` object manually via the constructor:
 
 ```php
 use Phptg\BotApi\Type\Message;
@@ -96,7 +96,7 @@ $update = new Update(
 
 ## Webhook responses
 
-According to the Telegram Bot API 
+According to the Telegram Bot API
 [documentation](https://core.telegram.org/bots/faq#how-can-i-make-requests-in-response-to-updates),
 you can respond to webhook updates by returning a JSON-serialized method in the HTTP response body. This allows you to
 make one Bot API request without waiting for a response from your server.
@@ -168,7 +168,7 @@ use Phptg\BotApi\WebhookResponse\MethodNotSupportedException;
 
 $method = new SendPhoto(
     chatId: 12345,
-    photo: InputFile::fromLocalFile('/path/to/photo.jpg'),
+    photo: new InputFile('/path/to/photo.jpg'),
 );
 
 $webhookResponse = new WebhookResponse($method);
